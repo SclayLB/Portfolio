@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Lumen — Mobilier & Objet design | Template Boutique</title>
+  <meta name="description" content="Template de boutique en ligne pour mobilier et objets design : Maison Lumen.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #faf6ef;
+      --sand: #f0e7d8;
+      --ink: #1c1a17;
+      --muted: #7a7265;
+      --terra: #c96f4a;
+      --border: #e5dccb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Inter", sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    .container { width: min(1120px, 92%); margin-inline: auto; }
+    .serif { font-family: "Fraunces", Georgia, serif; }
+
+    /* Bandeau d'aperçu (hors maquette) */
+    .preview-banner {
+      position: fixed;
+      bottom: 1.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    /* Barra d'annonce */
+    .announce { background: var(--ink); color: var(--cream); text-align: center; font-size: 0.82rem; padding: 0.5rem; letter-spacing: 0.04em; }
+
+    /* Nav */
+    header { position: sticky; top: 0; background: rgba(250, 246, 239, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 100; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 1.4rem; }
+    .logo span { color: var(--terra); }
+    nav ul { display: flex; gap: 1.8rem; }
+    nav a { font-size: 0.92rem; color: var(--muted); font-weight: 500; }
+    nav a:hover { color: var(--terra); }
+    .cart { font-size: 1.2rem; position: relative; }
+    .cart .count { position: absolute; top: -8px; right: -10px; background: var(--terra); color: #fff; font-size: 0.65rem; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 480px; }
+    .hero-text { padding: 5rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+    .hero-text .kicker { color: var(--terra); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; }
+    .hero-text h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1.1; margin: 0.8rem 0 1.2rem; }
+    .hero-text p { color: var(--muted); max-width: 42ch; margin-bottom: 2rem; }
+    .btn { display: inline-block; padding: 0.85rem 1.7rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; width: fit-content; }
+    .btn-dark { background: var(--ink); color: var(--cream); }
+    .btn-dark:hover { background: var(--terra); }
+    .hero-img { background: linear-gradient(135deg, #d9c7a7, #a98a5f); position: relative; }
+    .hero-img::after {
+      content: "Fauteuil Noma";
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: rgba(250, 246, 239, 0.9);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Products */
+    section { padding: 4.5rem 0; }
+    .section-head { text-align: center; margin-bottom: 2.8rem; }
+    .section-head h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); }
+    .section-head p { color: var(--muted); margin-top: 0.5rem; }
+
+    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.6rem; }
+    .product-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .product-img { height: 200px; display: grid; place-items: center; font-size: 3rem; }
+    .pi1 { background: linear-gradient(135deg, #e8dcc6, #cbb28a); }
+    .pi2 { background: linear-gradient(135deg, #d9e0d2, #a3b39a); }
+    .pi3 { background: linear-gradient(135deg, #ecd9cf, #d9a58c); }
+    .pi4 { background: linear-gradient(135deg, #d8dde6, #a3b1c7); }
+    .product-info { padding: 1.2rem; }
+    .product-info h3 { font-size: 1rem; }
+    .product-info .price { color: var(--terra); font-weight: 700; margin: 0.3rem 0 0.8rem; }
+    .add-btn { width: 100%; padding: 0.6rem; border: 1px solid var(--ink); background: none; border-radius: 999px; font-weight: 600; cursor: pointer; font-family: inherit; font-size: 0.88rem; transition: background 0.2s, color 0.2s; }
+    .add-btn:hover { background: var(--ink); color: var(--cream); }
+
+    /* Newsletter */
+    .newsletter { background: var(--sand); border-radius: 20px; text-align: center; padding: 3.5rem 2rem; margin-bottom: 4.5rem; }
+    .newsletter h2 { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .newsletter p { color: var(--muted); margin-bottom: 1.5rem; }
+    .newsletter form { display: flex; gap: 0.6rem; max-width: 420px; margin-inline: auto; }
+    .newsletter input { flex: 1; padding: 0.8rem 1.2rem; border: 1px solid var(--border); border-radius: 999px; font-family: inherit; background: #fff; }
+
+    footer.footer { background: var(--ink); color: #b7ae9d; padding: 2.5rem 0; font-size: 0.9rem; }
+    footer.footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-img { min-height: 280px; }
+      nav ul { display: none; }
+      .newsletter form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announce">Livraison offerte dès 150 € d'achat — retours sous 30 jours</div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo serif">Maison <span>Lumen</span></a>
+      <nav>
+        <ul>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#collection">Mobilier</a></li>
+          <li><a href="#collection">Luminaires</a></li>
+          <li><a href="#newsletter">Journal</a></li>
+        </ul>
+      </nav>
+      <a href="#" class="cart" aria-label="Panier">🛍<span class="count">2</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <span class="kicker">Nouvelle collection · Automne 2025</span>
+        <h1 class="serif">Des objets qui font maison</h1>
+        <p>Mobilier et luminaires dessinés dans nos ateliers, façonnés par des artisans partenaires. Des pièces durables, faites pour durer.</p>
+        <a href="#collection" class="btn btn-dark">Découvrir la collection</a>
+      </div>
+      <div class="hero-img" role="img" aria-label="Fauteuil Noma de la nouvelle collection"></div>
+    </section>
+
+    <section id="collection">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="serif">Nos best-sellers</h2>
+          <p>Les pièces les plus aimées de la collection.</p>
+        </div>
+        <div class="products">
+          <article class="product-card">
+            <div class="product-img pi1" aria-hidden="true">🪑</div>
+            <div class="product-info">
+              <h3>Fauteuil Noma</h3>
+              <p class="price">349 €</p>
+              <button class="add-btn">Ajouter au panier</button>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img pi2" aria-hidden="true">💡</div>
+            <div class="product-info">
+              <h3>Lampe Solstice</h3>
+              <p class="price">129 €</p>
+              <button class="add-btn">Ajouter au panier</button>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img pi3" aria-hidden="true">🕯️</div>
+            <div class="product-info">
+              <h3>Bougie Cendre & Miel</h3>
+              <p class="price">39 €</p>
+              <button class="add-btn">Ajouter au panier</button>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img pi4" aria-hidden="true">🪞</div>
+            <div class="product-info">
+              <h3>Miroir Orbe</h3>
+              <p class="price">189 €</p>
+              <button class="add-btn">Ajouter au panier</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter" style="padding-top: 0;">
+      <div class="container">
+        <div class="newsletter">
+          <h2 class="serif">Le journal Lumen</h2>
+          <p>Nouvelles collections, conseils d'intérieur et offres privées. Une fois par mois, pas plus.</p>
+          <form onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Merci ! ✓';">
+            <input type="email" placeholder="Votre adresse e-mail" aria-label="Adresse e-mail" required>
+            <button class="btn btn-dark" type="submit">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2025 Maison Lumen — Fait avec soin en France</span>
+      <span>CGU · Confidentialité · Contact</span>
+    </div>
+  </footer>
+
+  <a href="../index.html#templates" class="preview-banner">← Retour au portfolio · Template Boutique</a>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Jardin — Restaurant de saison | Template Restaurant</title>
+  <meta name="description" content="Template de site restaurant : Le Jardin, cuisine de saison. Carte, galerie et réservation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fbf7ee;
+      --green: #23302a;
+      --green-soft: #35473d;
+      --terra: #b4552d;
+      --muted: #6f7a70;
+      --border: #e3ddcc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Inter", sans-serif; background: var(--cream); color: var(--green); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    .container { width: min(1080px, 92%); margin-inline: auto; }
+    .serif { font-family: "Playfair Display", Georgia, serif; }
+
+    /* Bandeau d'aperçu (hors maquette) */
+    .preview-banner {
+      position: fixed;
+      bottom: 1.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: var(--green);
+      color: var(--cream);
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    /* Nav */
+    header { position: absolute; inset: 0 0 auto 0; z-index: 100; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 84px; color: #fff; }
+    .logo { font-size: 1.5rem; }
+    .logo span { color: #e8b48a; }
+    nav ul { display: flex; gap: 1.8rem; }
+    nav a { font-size: 0.92rem; color: rgba(255,255,255,0.85); }
+    nav a:hover { color: #fff; }
+    .btn-reserve { border: 1px solid rgba(255,255,255,0.6); padding: 0.5rem 1.2rem; border-radius: 999px; font-size: 0.9rem; }
+    .btn-reserve:hover { background: #fff; color: var(--green); }
+
+    /* Hero */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(20, 32, 26, 0.55), rgba(20, 32, 26, 0.85)),
+        radial-gradient(ellipse at 30% 20%, #4c6b52, transparent 60%),
+        radial-gradient(ellipse at 80% 90%, #7a4a2b, transparent 55%),
+        var(--green);
+    }
+    .hero .kicker { letter-spacing: 0.25em; text-transform: uppercase; font-size: 0.8rem; color: #e8b48a; }
+    .hero h1 { font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.08; margin: 1rem 0 1.2rem; }
+    .hero h1 em { font-style: italic; color: #e8b48a; }
+    .hero p { color: rgba(255,255,255,0.8); max-width: 50ch; margin: 0 auto 2.2rem; }
+    .btn { display: inline-block; padding: 0.9rem 2rem; border-radius: 999px; font-weight: 600; }
+    .btn-terra { background: var(--terra); color: #fff; }
+    .btn-terra:hover { background: #9c4423; }
+
+    /* Sections */
+    section { padding: 4.5rem 0; }
+    .section-head { text-align: center; margin-bottom: 3rem; }
+    .section-head .kicker { color: var(--terra); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; }
+    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-top: 0.5rem; }
+
+    /* Carte */
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .menu-category h3 { font-size: 1.4rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--terra); margin-bottom: 1.2rem; width: fit-content; }
+    .menu-item { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; }
+    .menu-item .name strong { display: block; font-weight: 600; }
+    .menu-item .name span { color: var(--muted); font-size: 0.88rem; }
+    .menu-item .price { font-weight: 600; color: var(--terra); white-space: nowrap; }
+
+    /* Galerie */
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .gallery div { height: 220px; border-radius: 14px; }
+    .g1 { background: linear-gradient(135deg, #6b8f71, #35473d); }
+    .g2 { background: linear-gradient(135deg, #c98a5e, #8a4f2d); }
+    .g3 { background: linear-gradient(135deg, #d9c58f, #a98a4f); }
+    .g4 { background: linear-gradient(135deg, #8a5e6b, #4f2d3a); }
+
+    /* Réservation */
+    .reserve { background: var(--green); color: var(--cream); border-radius: 22px; text-align: center; padding: 4rem 2rem; margin-bottom: 4.5rem; }
+    .reserve h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 0.8rem; }
+    .reserve p { color: rgba(251, 247, 238, 0.75); margin-bottom: 1.8rem; }
+    .reserve .btn { background: var(--cream); color: var(--green); }
+    .reserve .btn:hover { background: #e8b48a; }
+
+    footer.footer { border-top: 1px solid var(--border); padding: 2.5rem 0; color: var(--muted); font-size: 0.9rem; }
+    footer.footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    @media (max-width: 760px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo serif">Le <span>Jardin</span></a>
+      <nav>
+        <ul>
+          <li><a href="#carte">La carte</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#reservation">Réservation</a></li>
+        </ul>
+      </nav>
+      <a href="#reservation" class="btn-reserve">Réserver</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="kicker">Cuisine de saison · Lyon</span>
+        <h1 class="serif">Le goût des choses <em>vraies</em></h1>
+        <p>Légumes du potager, poissons de ligne, viandes de nos éleveurs. Une cuisine simple, sincère, qui suit le rythme des saisons.</p>
+        <a href="#reservation" class="btn btn-terra">Réserver une table</a>
+      </div>
+    </section>
+
+    <section id="carte">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">La carte</span>
+          <h2 class="serif">Nos propositions du moment</h2>
+        </div>
+        <div class="menu-grid">
+          <div class="menu-category">
+            <h3 class="serif">Entrées</h3>
+            <div class="menu-item">
+              <div class="name"><strong>Soupe de potimarron</strong><span>Noisettes torréfiées, crème fumée</span></div>
+              <span class="price">9 €</span>
+            </div>
+            <div class="menu-item">
+              <div class="name"><strong>Betteraves rôties</strong><span>Chèvre frais, vinaigre de cidre</span></div>
+              <span class="price">11 €</span>
+            </div>
+            <div class="menu-item">
+              <div class="name"><strong>Huîtres de Cancale</strong><span>6 pièces, mignonette maison</span></div>
+              <span class="price">14 €</span>
+            </div>
+          </div>
+          <div class="menu-category">
+            <h3 class="serif">Plats</h3>
+            <div class="menu-item">
+              <div class="name"><strong>Suprême de volaille fermière</strong><span>Purée de céleri, jus au thym</span></div>
+              <span class="price">24 €</span>
+            </div>
+            <div class="menu-item">
+              <div class="name"><strong>Bar de ligne</strong><span>Fenouil braisé, beurre citronné</span></div>
+              <span class="price">27 €</span>
+            </div>
+            <div class="menu-item">
+              <div class="name"><strong>Curry de légumes du jardin</strong><span>Riz basmati, coriandre fraîche <em>(végétarien)</em></span></div>
+              <span class="price">19 €</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galerie" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Galerie</span>
+          <h2 class="serif">L'esprit du Jardin</h2>
+        </div>
+        <div class="gallery" aria-hidden="true">
+          <div class="g1"></div>
+          <div class="g2"></div>
+          <div class="g3"></div>
+          <div class="g4"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservation" style="padding-top: 0;">
+      <div class="container">
+        <div class="reserve">
+          <h2 class="serif">Une table vous attend</h2>
+          <p>Du mardi au samedi · 12 h – 14 h · 19 h – 22 h<br>7 rue des Tilleuls, Lyon 2e · 04 78 00 00 00</p>
+          <a href="tel:+33478000000" class="btn">Appeler pour réserver</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2025 Le Jardin — Lyon</span>
+      <span>Fait avec ❤️ et des légumes de saison</span>
+    </div>
+  </footer>
+
+  <a href="../index.html#templates" class="preview-banner">← Retour au portfolio · Template Restaurant</a>
+</body>
+</html>
