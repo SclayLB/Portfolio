@@ -51,6 +51,42 @@ document.addEventListener("DOMContentLoaded", () => {
     update();
   });
 
+  // Modale contact + envoi du message par e-mail (service FormSubmit)
+  const modal = document.querySelector("#contact-modal");
+  const form = document.querySelector("#contact-form");
+  if (modal && form) {
+    document.querySelectorAll("[data-open-contact]").forEach((b) =>
+      b.addEventListener("click", () => (modal.hidden = false))
+    );
+    modal.querySelectorAll("[data-close]").forEach((b) =>
+      b.addEventListener("click", () => (modal.hidden = true))
+    );
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") modal.hidden = true;
+    });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = form.querySelector(".form-status");
+      status.textContent = "Envoi en cours…";
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/cdgmailing@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+        });
+        const json = await res.json();
+        if (res.ok && json.success === "true") {
+          status.textContent = "Message envoyé ! Je vous réponds rapidement.";
+          form.reset();
+        } else {
+          status.textContent = json.message || "Erreur, réessayez plus tard.";
+        }
+      } catch {
+        status.textContent = "Erreur réseau, réessayez plus tard.";
+      }
+    });
+  }
+
   // Année dynamique dans le footer
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
