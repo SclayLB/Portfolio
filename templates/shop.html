@@ -35,8 +35,7 @@
     .pi1{background:linear-gradient(135deg,#e8dcc6,#cbb28a)}.pi2{background:linear-gradient(135deg,#d9e0d2,#a3b39a)}
     .pi3{background:linear-gradient(135deg,#ecd9cf,#d9a58c)}.pi4{background:linear-gradient(135deg,#d8dde6,#a3b1c7)}
     .product-info{padding:1.2rem}
-    .product-info h3{font-size:1rem}
-    .product-info .price{color:#c96f4a;font-weight:700;margin:.3rem 0 .8rem}
+    .product-info h3{font-size:1rem}.product-info .price{color:#c96f4a;font-weight:700;margin:.3rem 0 .8rem}
     .add-btn{width:100%;padding:.6rem;border:1px solid #1c1a17;background:none;border-radius:999px;font-weight:600;cursor:pointer;font-family:inherit;font-size:.88rem;transition:background .2s,color .2s}
     .add-btn:hover{background:#1c1a17;color:#faf6ef}
     .newsletter{background:#f0e7d8;border-radius:20px;text-align:center;padding:3.5rem 2rem;margin-bottom:4.5rem}
@@ -75,37 +74,23 @@
       <div class="container">
         <div class="section-head"><h2 class="serif">Nos best-sellers</h2><p>Les pièces les plus aimées de la collection.</p></div>
         <div class="products">
-          <article class="product-card">
-            <div class="product-img pi1" aria-hidden="true">🪑</div>
-            <div class="product-info"><h3>Fauteuil Noma</h3><p class="price">349 €</p><button class="add-btn">Ajouter au panier</button></div>
-          </article>
-          <article class="product-card">
-            <div class="product-img pi2" aria-hidden="true">💡</div>
-            <div class="product-info"><h3>Lampe Solstice</h3><p class="price">129 €</p><button class="add-btn">Ajouter au panier</button></div>
-          </article>
-          <article class="product-card">
-            <div class="product-img pi3" aria-hidden="true">🕯️</div>
-            <div class="product-info"><h3>Bougie Cendre & Miel</h3><p class="price">39 €</p><button class="add-btn">Ajouter au panier</button></div>
-          </article>
-          <article class="product-card">
-            <div class="product-img pi4" aria-hidden="true">🪞</div>
-            <div class="product-info"><h3>Miroir Orbe</h3><p class="price">189 €</p><button class="add-btn">Ajouter au panier</button></div>
-          </article>
+          <article class="product-card"><div class="product-img pi1" aria-hidden="true">🪑</div><div class="product-info"><h3>Fauteuil Noma</h3><p class="price">349 €</p><button class="add-btn">Ajouter au panier</button></div></article>
+          <article class="product-card"><div class="product-img pi2" aria-hidden="true">💡</div><div class="product-info"><h3>Lampe Solstice</h3><p class="price">129 €</p><button class="add-btn">Ajouter au panier</button></div></article>
+          <article class="product-card"><div class="product-img pi3" aria-hidden="true">🕯️</div><div class="product-info"><h3>Bougie Cendre & Miel</h3><p class="price">39 €</p><button class="add-btn">Ajouter au panier</button></div></article>
+          <article class="product-card"><div class="product-img pi4" aria-hidden="true">🪞</div><div class="product-info"><h3>Miroir Orbe</h3><p class="price">189 €</p><button class="add-btn">Ajouter au panier</button></div></article>
         </div>
       </div>
     </section>
 
     <section id="newsletter" style="padding-top:0;">
-      <div class="container">
-        <div class="newsletter">
-          <h2 class="serif">Le journal Lumen</h2>
-          <p>Nouvelles collections, conseils d'intérieur et offres privées. Une fois par mois, pas plus.</p>
-          <form onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Merci ! ✓';">
-            <input type="email" placeholder="Votre adresse e-mail" aria-label="Adresse e-mail" required>
-            <button class="btn btn-dark" type="submit">S'inscrire</button>
-          </form>
-        </div>
-      </div>
+      <div class="container"><div class="newsletter">
+        <h2 class="serif">Le journal Lumen</h2>
+        <p>Nouvelles collections, conseils d'intérieur et offres privées. Une fois par mois, pas plus.</p>
+        <form onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Merci ! ✓';">
+          <input type="email" placeholder="Votre adresse e-mail" aria-label="Adresse e-mail" required>
+          <button class="btn btn-dark" type="submit">S'inscrire</button>
+        </form>
+      </div></div>
     </section>
   </main>
 
