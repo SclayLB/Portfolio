@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Jardin — Restaurant de saison | Template Restaurant</title>
+  <meta name="description" content="Template de site restaurant : Le Jardin, cuisine de saison. Carte, galerie et réservation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/templates-base.css">
+  <style>
+    body{background:#fbf7ee;color:#23302a}
+    .serif{font-family:"Playfair Display",Georgia,serif}
+    .preview-banner{background:#23302a;color:#fbf7ee}
+    header{position:absolute;inset:0 0 auto 0;z-index:100}
+    .nav{height:84px;color:#fff}
+    .logo{font-size:1.5rem}.logo span{color:#e8b48a}
+    nav a{color:rgba(255,255,255,.85)}nav a:hover{color:#fff}
+    .btn-reserve{border:1px solid rgba(255,255,255,.6);padding:.5rem 1.2rem;border-radius:999px;font-size:.9rem}
+    .btn-reserve:hover{background:#fff;color:#23302a}
+    .hero{min-height:92vh;display:flex;align-items:center;text-align:center;color:#fff;padding:0;background:linear-gradient(180deg,rgba(20,32,26,.55),rgba(20,32,26,.85)),radial-gradient(ellipse at 30% 20%,#4c6b52,transparent 60%),radial-gradient(ellipse at 80% 90%,#7a4a2b,transparent 55%),#23302a}
+    .hero .kicker{letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;color:#e8b48a}
+    .hero h1{font-size:clamp(2.8rem,7vw,5rem);line-height:1.08;margin:1rem 0 1.2rem}
+    .hero h1 em{font-style:italic;color:#e8b48a}
+    .hero p{color:rgba(255,255,255,.8);max-width:50ch;margin:0 auto 2.2rem}
+    .btn-terra{background:#b4552d;color:#fff}.btn-terra:hover{background:#9c4423}
+    .section-head .kicker{color:#b4552d;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+    .section-head h2{margin-top:.5rem;font-size:clamp(1.8rem,4vw,2.5rem)}
+    .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+    .menu-category h3{font-size:1.4rem;padding-bottom:.6rem;border-bottom:2px solid #b4552d;margin-bottom:1.2rem;width:fit-content}
+    .menu-item{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0}
+    .menu-item .name strong{display:block;font-weight:600}
+    .menu-item .name span{color:#6f7a70;font-size:.88rem}
+    .menu-item .price{font-weight:600;color:#b4552d;white-space:nowrap}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .gallery div{height:220px;border-radius:14px}
+    .g1{background:linear-gradient(135deg,#6b8f71,#35473d)}.g2{background:linear-gradient(135deg,#c98a5e,#8a4f2d)}
+    .g3{background:linear-gradient(135deg,#d9c58f,#a98a4f)}.g4{background:linear-gradient(135deg,#8a5e6b,#4f2d3a)}
+    .reserve{background:#23302a;color:#fbf7ee;border-radius:22px;text-align:center;padding:4rem 2rem;margin-bottom:4.5rem}
+    .reserve h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:.8rem}
+    .reserve p{color:rgba(251,247,238,.75);margin-bottom:1.8rem}
+    .reserve .btn{background:#fbf7ee;color:#23302a}
+    .reserve .btn:hover{background:#e8b48a}
+    footer.footer{border-top:1px solid #e3ddcc;color:#6f7a70}
+    @media(max-width:800px){.menu-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo serif">Le <span>Jardin</span></a>
+      <nav><ul><li><a href="#carte">La carte</a></li><li><a href="#galerie">Galerie</a></li><li><a href="#reservation">Réservation</a></li></ul></nav>
+      <a href="#reservation" class="btn-reserve">Réserver</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="kicker">Cuisine de saison · Lyon</span>
+        <h1 class="serif">Le goût des choses <em>vraies</em></h1>
+        <p>Légumes du potager, poissons de ligne, viandes de nos éleveurs. Une cuisine simple, sincère, qui suit le rythme des saisons.</p>
+        <a href="#reservation" class="btn btn-terra">Réserver une table</a>
+      </div>
+    </section>
+
+    <section id="carte">
+      <div class="container">
+        <div class="section-head"><span class="kicker">La carte</span><h2 class="serif">Nos propositions du moment</h2></div>
+        <div class="menu-grid">
+          <div class="menu-category">
+            <h3 class="serif">Entrées</h3>
+            <div class="menu-item"><div class="name"><strong>Soupe de potimarron</strong><span>Noisettes torréfiées, crème fumée</span></div><span class="price">9 €</span></div>
+            <div class="menu-item"><div class="name"><strong>Betteraves rôties</strong><span>Chèvre frais, vinaigre de cidre</span></div><span class="price">11 €</span></div>
+            <div class="menu-item"><div class="name"><strong>Huîtres de Cancale</strong><span>6 pièces, mignonette maison</span></div><span class="price">14 €</span></div>
+          </div>
+          <div class="menu-category">
+            <h3 class="serif">Plats</h3>
+            <div class="menu-item"><div class="name"><strong>Suprême de volaille fermière</strong><span>Purée de céleri, jus au thym</span></div><span class="price">24 €</span></div>
+            <div class="menu-item"><div class="name"><strong>Bar de ligne</strong><span>Fenouil braisé, beurre citronné</span></div><span class="price">27 €</span></div>
+            <div class="menu-item"><div class="name"><strong>Curry de légumes du jardin</strong><span>Riz basmati, coriandre fraîche (végétarien)</span></div><span class="price">19 €</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galerie" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head"><span class="kicker">Galerie</span><h2 class="serif">L'esprit du Jardin</h2></div>
+        <div class="gallery" aria-hidden="true"><div class="g1"></div><div class="g2"></div><div class="g3"></div><div class="g4"></div></div>
+      </div>
+    </section>
+
+    <section id="reservation" style="padding-top:0;">
+      <div class="container">
+        <div class="reserve">
+          <h2 class="serif">Une table vous attend</h2>
+          <p>Du mardi au samedi · 12 h – 14 h · 19 h – 22 h<br>7 rue des Tilleuls, Lyon 2e · 04 78 00 00 00</p>
+          <a href="tel:+33478000000" class="btn">Appeler pour réserver</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><span>© 2025 Le Jardin — Lyon</span><span>Fait avec ❤️ et des légumes de saison</span></div>
+  </footer>
+
+  <a href="../index.html#templates" class="preview-banner">← Retour au portfolio · Template Restaurant</a>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Nord — Studio créatif | Template Studio</title>
+  <meta name="description" content="Template de portfolio créatif sombre et audacieux : Atelier Nord, studio de design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/templates-base.css">
+  <style>
+    body{background:#101010;color:#f2f2f0}
+    h1,h2,h3,.logo{font-family:"Space Grotesk",sans-serif}
+    .preview-banner{background:#d4ff3f;color:#101010;font-weight:600}
+    header{position:fixed;inset:0 0 auto 0;z-index:100;mix-blend-mode:difference}
+    .nav{height:76px}
+    .logo{font-size:1.4rem;font-weight:700;letter-spacing:-.02em}.logo span{color:#d4ff3f}
+    nav a{color:#f2f2f0}nav a:hover{color:#d4ff3f}
+    .hero{padding:11rem 0 5rem}
+    .hero .kicker{color:#d4ff3f;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase}
+    .hero h1{font-size:clamp(2.8rem,8vw,6rem);line-height:1.02;letter-spacing:-.04em;margin:1rem 0 1.5rem;text-transform:uppercase}
+    .hero h1 em{font-style:normal;color:#d4ff3f}
+    .hero p{color:#9a9a94;max-width:48ch;font-size:1.05rem}
+    .hero .btn{margin-top:2rem;background:#d4ff3f;color:#101010;font-weight:700}
+    .section-head{display:flex;justify-content:space-between;align-items:baseline;text-align:left;margin-bottom:2.5rem}
+    .section-head span{color:#9a9a94;font-size:.9rem}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+    .project{position:relative;border-radius:18px;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:1.8rem;transition:transform .25s}
+    .project:hover{transform:scale(1.015)}
+    .project h3{font-size:1.5rem}
+    .project span{color:rgba(255,255,255,.75);font-size:.9rem}
+    .p1{background:linear-gradient(135deg,#3b2f63,#7c5cff)}.p2{background:linear-gradient(135deg,#0f3d3e,#00b3a4)}
+    .p3{background:linear-gradient(135deg,#5c2f2f,#ff6b4a)}.p4{background:linear-gradient(135deg,#2f3b5c,#4a7cff)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+    .about-grid h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:1rem}
+    .about-grid p{color:#9a9a94;margin-bottom:1rem}
+    .about-visuel{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:18px;padding:2.5rem;font-family:"Space Grotesk",sans-serif;font-size:1.4rem;line-height:1.5}
+    .about-visuel span{color:#d4ff3f}
+    .contact{text-align:center;padding:6rem 0}
+    .contact h2{font-size:clamp(2.2rem,6vw,4rem);text-transform:uppercase;letter-spacing:-.03em}
+    .contact h2 span{color:#d4ff3f}
+    .contact a.mail{display:inline-block;margin-top:1.5rem;font-size:1.2rem;border-bottom:2px solid #d4ff3f;padding-bottom:.2rem}
+    .contact a.mail:hover{color:#d4ff3f}
+    footer.footer{border-top:1px solid #2a2a2a;color:#9a9a94;padding:2rem 0}
+    @media(max-width:800px){.projects,.about-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">ATELIER<span>NORD</span></a>
+      <nav><ul><li><a href="#projets">Projets</a></li><li><a href="#studio">Studio</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="kicker">Studio de design indépendant — Paris</span>
+        <h1>Nous créons<br>des marques <em>incontournables</em></h1>
+        <p>Identités visuelles, sites web et directions artistiques pour des marques qui refusent de passer inaperçues.</p>
+        <a href="#projets" class="btn">Voir nos projets ↓</a>
+      </div>
+    </section>
+
+    <section id="projets">
+      <div class="container">
+        <div class="section-head"><h2>Projets sélectionnés</h2><span>2023 — 2025</span></div>
+        <div class="projects">
+          <a href="#" class="project p1"><h3>Horizone</h3><span>Identité visuelle · 2025</span></a>
+          <a href="#" class="project p2"><h3>Terraforma</h3><span>E-commerce · 2024</span></a>
+          <a href="#" class="project p3"><h3>Braise Studio</h3><span>Site vitrine · 2024</span></a>
+          <a href="#" class="project p4"><h3>Nébuleuse</h3><span>Direction artistique · 2023</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio">
+      <div class="container about-grid">
+        <div>
+          <h2>Un studio, deux paires de mains, zéro compromis.</h2>
+          <p>Atelier Nord est un studio de design fondé en 2021. Nous travaillons en équipe resserrée avec nos clients pour livrer des identités et des sites qui ont du caractère.</p>
+          <p>Stratégie, design, code : nous faisons tout en interne.</p>
+        </div>
+        <div class="about-visuel">« Le design n'est pas ce que vous <span>voyez</span>, c'est ce que vous <span>ressentez</span>. »</div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Travaillons <span>ensemble</span></h2>
+        <a href="mailto:bonjour@ateliernord.fr" class="mail">bonjour@ateliernord.fr</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><span>© 2025 Atelier Nord</span><span>Paris · Disponible worldwide</span></div>
+  </footer>
+
+  <a href="../index.html#templates" class="preview-banner">← Retour au portfolio · Template Studio</a>
+</body>
+</html>
