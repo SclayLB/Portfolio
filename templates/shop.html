@@ -86,7 +86,7 @@
       <div class="container"><div class="newsletter">
         <h2 class="serif">Le journal Lumen</h2>
         <p>Nouvelles collections, conseils d'intérieur et offres privées. Une fois par mois, pas plus.</p>
-        <form onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Merci ! ✓';">
+        <form id="newsletter-form">
           <input type="email" placeholder="Votre adresse e-mail" aria-label="Adresse e-mail" required>
           <button class="btn btn-dark" type="submit">S'inscrire</button>
         </form>
@@ -99,5 +99,12 @@
   </footer>
 
   <a href="../index.html#templates" class="preview-banner">← Retour au portfolio · Template Boutique</a>
+
+  <script>
+    document.getElementById("newsletter-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      e.target.querySelector("button").textContent = "Merci ! ✓";
+    });
+  </script>
 </body>
 </html>
