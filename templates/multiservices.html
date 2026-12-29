@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Template Multiservices — [Nom de l'entreprise]</title>
+  <meta name="description" content="Template de site pour entreprise multiservices / artisan : [Nom], [Ville]. Contenu à personnaliser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/templates-base.css">
+  <style>
+    body{background:#f4f4f2;color:#1a1a2e}
+    .condensed{font-family:"Barlow Condensed",sans-serif}
+    .preview-banner{background:#1a1a2e;color:#f4f4f2}
+    header{position:absolute;inset:0 0 auto 0;z-index:100}
+    .nav{height:84px;color:#fff}
+    .logo{font-size:1.5rem;font-weight:700}.logo span{color:#f5a623}
+    nav a{color:rgba(255,255,255,.85)}nav a:hover{color:#fff}
+    .hero{min-height:88vh;display:flex;align-items:center;color:#fff;padding:6.5rem 0 4rem;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%)}
+    .hero .kicker{letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;color:#f5a623;font-weight:600}
+    .hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.1;margin:1rem 0 1.2rem;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase}
+    .hero h1 em{font-style:normal;color:#f5a623}
+    .hero p{color:rgba(255,255,255,.75);max-width:55ch;margin-bottom:2rem;font-size:1.05rem}
+    .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+    .btn-orange{background:#f5a623;color:#1a1a2e}.btn-orange:hover{background:#e69500}
+    .btn-outline{border:2px solid rgba(255,255,255,.4);color:#fff}.btn-outline:hover{border-color:#fff}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+    .service-card{background:#fff;border-radius:16px;padding:2rem;border:1px solid #e0e0e0;transition:transform .2s,box-shadow .2s}
+    .service-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+    .service-icon{font-size:2rem;margin-bottom:1rem}
+    .service-card h3{font-size:1.2rem;margin-bottom:.5rem;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em}
+    .service-card p{color:#666;font-size:.92rem}
+    .preview-wrap{position:relative}
+    .preview-blur{filter:blur(2px)}
+    .preview-todo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:clamp(1.8rem,5vw,2.8rem);color:#f5a623;background:rgba(244,244,242,.92);padding:.4rem 2rem;border:2px dashed #f5a623;border-radius:16px;white-space:nowrap;font-weight:700}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;padding:2.5rem 0;background:#1a1a2e;color:#fff;border-radius:20px;margin:3rem 0}
+    .stat .number{font-size:2.5rem;font-weight:700;color:#f5a623;font-family:"Barlow Condensed",sans-serif}
+    .stat .label{color:rgba(255,255,255,.6);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+    .about-grid h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:1rem;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase}
+    .about-grid p{color:#666;margin-bottom:1rem}
+    .about-visuel{background:#1a1a2e;color:#fff;border-radius:18px;padding:2.5rem;text-align:center}
+    .about-visuel .quote{font-size:1.3rem;line-height:1.5}
+    .about-visuel .author{margin-top:1rem;color:#f5a623;font-size:.9rem}
+    .zone-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .zone-item{background:#fff;border-radius:12px;padding:1.2rem;text-align:center;border:1px solid #e0e0e0;font-weight:600}
+    .cta{background:#1a1a2e;color:#fff;border-radius:22px;text-align:center;padding:4rem 2rem}
+    .cta h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:.8rem;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase}
+    .cta p{color:rgba(255,255,255,.7);margin-bottom:1.8rem}
+    .cta .btn{background:#f5a623;color:#1a1a2e}.cta .btn:hover{background:#e69500}
+    footer.footer{border-top:1px solid #e0e0e0;color:#666}
+    @media(max-width:800px){.services-grid,.about-grid{grid-template-columns:1fr}.stats,.zone-grid{grid-template-columns:repeat(2,1fr)}nav ul{display:none}}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo condensed">[Nom]<span> · Multiservices</span></a>
+      <nav><ul><li><a href="#services">Services</a></li><li><a href="#about">À propos</a></li><li><a href="#zone">Zone</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="kicker">Entreprise multiservices · [Ville]</span>
+        <h1 class="condensed">Tous vos travaux, <em>un seul interlocuteur</em></h1>
+        <p>[Description de l'entreprise : pluralité des services, savoir-faire, zone d'intervention — à compléter].</p>
+        <div class="hero-actions">
+          <a href="tel:[Téléphone]" class="btn btn-orange">Devis gratuit : [Téléphone]</a>
+          <a href="#contact" class="btn btn-outline">Nous contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head"><span class="kicker" style="color:#f5a623">Nos services</span><h2 class="condensed">Tout faire, bien faire</h2></div>
+        <div class="preview-wrap">
+          <div class="services-grid preview-blur">
+            <div class="service-card"><div class="service-icon">🔧</div><h3>[Service 1 — à compléter]</h3><p>[Description du service — à compléter]</p></div>
+            <div class="service-card"><div class="service-icon">⚡</div><h3>[Service 2 — à compléter]</h3><p>[Description du service — à compléter]</p></div>
+            <div class="service-card"><div class="service-icon">🎨</div><h3>[Service 3 — à compléter]</h3><p>[Description du service — à compléter]</p></div>
+            <div class="service-card"><div class="service-icon">🌿</div><h3>[Service 4 — à compléter]</h3><p>[Description du service — à compléter]</p></div>
+            <div class="service-card"><div class="service-icon">🔨</div><h3>[Service 5 — à compléter]</h3><p>[Description du service — à compléter]</p></div>
+            <div class="service-card"><div class="service-icon">🧹</div><h3>[Service 6 — à compléter]</h3><p>[Description du service — à compléter]</p></div>
+          </div>
+          <div class="preview-todo">À compléter</div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0;">
+      <div class="container">
+        <div class="stats preview-wrap">
+          <div class="preview-blur" style="display:contents">
+            <div class="stat"><div class="number">[X]</div><div class="label">Années d'expérience</div></div>
+            <div class="stat"><div class="number">[X]</div><div class="label">Clients satisfaits</div></div>
+            <div class="stat"><div class="number">[X]</div><div class="label">Services proposés</div></div>
+            <div class="stat"><div class="number">[X]</div><div class="label">Zones desservies</div></div>
+          </div>
+          <div class="preview-todo">À compléter</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" style="padding-top:0;">
+      <div class="container about-grid">
+        <div>
+          <h2 class="condensed">[Titre — à compléter]</h2>
+          <p>[Présentation de l'entreprise, de l'équipe, du savoir-faire — à compléter].</p>
+          <p>[Informations complémentaires — à compléter].</p>
+        </div>
+        <div class="about-visuel">
+          <div class="quote">« [Citation — à compléter] »</div>
+          <div class="author">— [Nom de l'entreprise]</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zone" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head"><span class="kicker" style="color:#f5a623">Zone d'intervention</span><h2 class="condensed">Partout où vous êtes</h2></div>
+        <div class="preview-wrap">
+          <div class="zone-grid preview-blur">
+            <div class="zone-item">[Ville 1]</div>
+            <div class="zone-item">[Ville 2]</div>
+            <div class="zone-item">[Ville 3]</div>
+            <div class="zone-item">[Ville 4]</div>
+          </div>
+          <div class="preview-todo">À compléter</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="padding-top:0;">
+      <div class="container"><div class="cta">
+        <h2 class="condensed">Un projet ? Parlons-en</h2>
+        <p>[Adresse complète]<br>Horaires : [à compléter]<br>Devis gratuit et sans engagement</p>
+        <a href="tel:[Téléphone]" class="btn">[Téléphone]</a>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><span>© [Année] [Nom de l'entreprise]</span><span>[Mention — à compléter]</span></div>
+  </footer>
+
+  <a href="../index.html#templates" class="preview-banner">← Retour au portfolio · Template Multiservices</a>
+</body>
+</html>
