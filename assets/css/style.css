@@ -136,3 +136,7 @@ ul{list-style:none}
   .about{grid-template-columns:1fr}
   .carousel-btn{width:36px;height:36px;font-size:1rem}
 }
+
+/* Template Pizzeria (mockup carte) */
+.mock-pizzeria{background:#2b2320}.mock-pizzeria .cream{background:#fdf6ec}.mock-pizzeria .gold{background:#d9a441}.mock-pizzeria .terra{background:#b03a2e}
+.tile-red{background:linear-gradient(135deg,#b03a2e,#e07a5f)}.tile-gold{background:linear-gradient(135deg,#d9a441,#f0d9a0)}
