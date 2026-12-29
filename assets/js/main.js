@@ -52,8 +52,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Modale contact : ouverture / fermeture
-  // (l'envoi du formulaire se fait en navigation classique, sans JavaScript)
   const modal = document.querySelector("#contact-modal");
+  const form = document.querySelector("#contact-form");
   if (modal) {
     document.querySelectorAll("[data-open-contact]").forEach((b) =>
       b.addEventListener("click", () => (modal.hidden = false))
@@ -66,10 +66,36 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Message de confirmation après redirection du formulaire (FormSubmit)
-  if (new URLSearchParams(location.search).get("envoye") === "1") {
-    const status = document.querySelector("#contact-status");
-    if (status) status.hidden = false;
+  // Envoi du formulaire via l'API Web3Forms (appel client-side, avec timeout)
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = form.querySelector(".form-status");
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      status.textContent = "Envoi en cours…";
+      try {
+        const data = Object.fromEntries(new FormData(form).entries());
+        data.access_key = "bb8828c1-3b06-4180-8044-0828c09facf9";
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(data),
+          signal: controller.signal,
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          status.textContent = "Message envoyé ! Je vous réponds rapidement.";
+          form.reset();
+        } else {
+          status.textContent = json.message || "Erreur, réessayez plus tard.";
+        }
+      } catch {
+        status.textContent = "Erreur réseau, réessayez plus tard.";
+      } finally {
+        clearTimeout(timeout);
+      }
+    });
   }
 
   // Année dynamique dans le footer
