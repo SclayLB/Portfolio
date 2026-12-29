@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const status = form.querySelector(".form-status");
       status.textContent = "Envoi en cours…";
       try {
-        const res = await fetch("https://formsubmit.co/ajax/cdgmailing@gmail.com", {
+        const res = await fetch("https://formsubmit.co/ajax/cgdmailing@gmail.com", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
