@@ -51,10 +51,10 @@ document.addEventListener("DOMContentLoaded", () => {
     update();
   });
 
-  // Modale contact + envoi du message par e-mail (service FormSubmit)
+  // Modale contact : ouverture / fermeture
+  // (l'envoi du formulaire se fait en navigation classique, sans JavaScript)
   const modal = document.querySelector("#contact-modal");
-  const form = document.querySelector("#contact-form");
-  if (modal && form) {
+  if (modal) {
     document.querySelectorAll("[data-open-contact]").forEach((b) =>
       b.addEventListener("click", () => (modal.hidden = false))
     );
@@ -64,27 +64,12 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") modal.hidden = true;
     });
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const status = form.querySelector(".form-status");
-      status.textContent = "Envoi en cours…";
-      try {
-        const res = await fetch("https://formsubmit.co/ajax/cgdmailing@gmail.com", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
-        });
-        const json = await res.json();
-        if (res.ok && json.success === "true") {
-          status.textContent = "Message envoyé ! Je vous réponds rapidement.";
-          form.reset();
-        } else {
-          status.textContent = json.message || "Erreur, réessayez plus tard.";
-        }
-      } catch {
-        status.textContent = "Erreur réseau, réessayez plus tard.";
-      }
-    });
+  }
+
+  // Message de confirmation après redirection du formulaire (FormSubmit)
+  if (new URLSearchParams(location.search).get("envoye") === "1") {
+    const status = document.querySelector("#contact-status");
+    if (status) status.hidden = false;
   }
 
   // Année dynamique dans le footer
