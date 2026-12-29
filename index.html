@@ -188,6 +188,7 @@
           <h2>Un projet en tête ?</h2>
           <p>Parlons de votre site. Décrivez-moi votre activité et je vous propose un design adapté, avec un devis clair.</p>
           <button class="btn btn-primary" data-open-contact>Contactez nous</button>
+          <p class="form-status" id="contact-status" hidden>Message envoyé ! Je vous réponds rapidement.</p>
         </div>
       </div>
     </section>
@@ -205,15 +206,15 @@
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="contact-title">
       <button class="modal-close" data-close aria-label="Fermer">×</button>
       <h2 id="contact-title">Contactez nous</h2>
-      <form id="contact-form">
+      <form id="contact-form" action="https://formsubmit.co/cgdmailing@gmail.com" method="POST">
         <input type="text" name="name" placeholder="Votre nom" aria-label="Votre nom" required>
         <input type="email" name="email" placeholder="Votre e-mail" aria-label="Votre e-mail" required>
         <textarea name="message" placeholder="Votre message" aria-label="Votre message" rows="5" required></textarea>
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://sclaylb.github.io/Portfolio/?envoye=1#contact">
         <button type="submit" class="btn btn-primary">Envoyer</button>
-        <p class="form-status" role="status"></p>
       </form>
     </div>
   </div>
