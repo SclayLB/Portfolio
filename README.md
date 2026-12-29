@@ -9,7 +9,6 @@ Site portfolio de designs de sites (templates) pour présentation client.
 - `templates/studio.html` — template portfolio créatif sombre (Atelier Nord)
 - `templates/shop.html` — template boutique en ligne (Maison Lumen)
 - `templates/restaurant.html` — template site restaurant (Le Jardin)
-- `templates/pizzeria.html` — template pizzeria napolitaine personnalisé (Bar U San Petrone, Bastia)
 - `assets/css/style.css` — styles du portfolio
 - `assets/css/templates-base.css` — base CSS partagée par les 4 templates (reset, composants communs)
 - `assets/js/main.js` — interactions (menu mobile, carrousel à flèches, animations au scroll)
