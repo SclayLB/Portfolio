@@ -5,6 +5,7 @@ Site portfolio de designs de sites (templates) pour présentation client.
 ## Structure
 
 - `index.html` — page d'accueil du portfolio : présentation, carrousel de templates, services, formulaire de contact (envoi d'e-mail via Web3Forms)
+- `creation-site-internet.html` — page SEO « Création de site internet » avec templates et formulaire de contact
 - `templates/corporate.html` — template vitrine d'entreprise (Novafin)
 - `templates/studio.html` — template portfolio créatif sombre (Atelier Nord)
 - `templates/shop.html` — template boutique en ligne (Maison Lumen)
