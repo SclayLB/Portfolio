@@ -34,6 +34,7 @@ body {
   font-family: var(--font-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 img {
@@ -285,13 +286,69 @@ ul {
   margin: 1rem auto 0;
 }
 
-/* ---------- Grille de templates ---------- */
+/* ---------- Carrousel de templates ---------- */
 
-.template-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.8rem;
+.carousel {
+  position: relative;
 }
+
+.carousel-track {
+  display: flex;
+  gap: 1.8rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.5rem 0.25rem 1.5rem;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track .template-card {
+  flex: 0 0 min(340px, 82%);
+  scroll-snap-align: start;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 32%;
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(23, 23, 36, 0.92);
+  backdrop-filter: blur(6px);
+  color: var(--text);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.carousel-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: #0b0b12;
+}
+
+.carousel-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.carousel-btn.prev {
+  left: 10px;
+}
+
+.carousel-btn.next {
+  right: 10px;
+}
+
+/* ---------- Cartes de templates ---------- */
 
 .template-card {
   background: var(--surface);
@@ -309,80 +366,7 @@ ul {
 }
 
 .template-preview {
-  height: 190px;
-  position: relative;
-  padding: 1.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.preview-bar {
-  display: flex;
-  gap: 0.35rem;
-}
-
-.preview-bar i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.45);
-}
-
-.preview-line {
-  height: 10px;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.preview-line.short {
-  width: 55%;
-}
-
-.preview-line.tiny {
-  width: 32%;
-}
-
-.preview-block {
-  flex: 1;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.18);
-  margin-top: 0.4rem;
-}
-
-/* Aperçus propres à chaque template */
-.preview-corporate {
-  background: linear-gradient(135deg, #16325c, #2563eb);
-}
-
-.preview-studio {
-  background: linear-gradient(135deg, #181818, #3a3a3a);
-}
-
-.preview-studio .preview-line,
-.preview-studio .preview-block {
-  background: rgba(212, 255, 63, 0.5);
-}
-
-.preview-studio .preview-bar i {
-  background: rgba(212, 255, 63, 0.7);
-}
-
-.preview-shop {
-  background: linear-gradient(135deg, #e9ddcb, #c96f4a);
-}
-
-.preview-shop .preview-line,
-.preview-shop .preview-block {
-  background: rgba(28, 26, 23, 0.35);
-}
-
-.preview-shop .preview-bar i {
-  background: rgba(28, 26, 23, 0.5);
-}
-
-.preview-restaurant {
-  background: linear-gradient(135deg, #1e3a2a, #b4552d);
+  display: block;
 }
 
 .template-card-body {
@@ -428,6 +412,102 @@ ul {
 .card-link::after {
   content: " →";
 }
+
+/* ---------- Mini-apperçus (mockups) des templates ---------- */
+
+.mock {
+  height: 200px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.mock-bar {
+  display: flex;
+  gap: 5px;
+  padding: 9px 10px;
+  background: rgba(127, 127, 127, 0.14);
+}
+
+.mock-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9a9aa5;
+}
+
+.mock-body {
+  flex: 1;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.m-line {
+  display: block;
+  height: 9px;
+  border-radius: 5px;
+}
+
+.m-line.tall {
+  height: 14px;
+}
+
+.m-btn {
+  display: block;
+  height: 16px;
+  width: 60px;
+  border-radius: 999px;
+}
+
+.m-tiles {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-height: 36px;
+}
+
+.m-tile {
+  flex: 1;
+  border-radius: 8px;
+}
+
+.w-90 { width: 90%; }
+.w-70 { width: 70%; }
+.w-60 { width: 60%; }
+.w-50 { width: 50%; }
+.w-40 { width: 40%; }
+.w-30 { width: 30%; }
+
+/* Corporate : clair, bleu marine */
+.mock-corporate { background: #f4f7fc; }
+.mock-corporate .dark { background: #0f2447; }
+.mock-corporate .muted { background: #b9c8e0; }
+.mock-corporate .blue { background: #2563eb; }
+.tile-blue { background: linear-gradient(135deg, #2563eb, #7ea6ff); }
+
+/* Studio : sombre, accent acide */
+.mock-studio { background: #141414; }
+.mock-studio .acid { background: #d4ff3f; }
+.mock-studio .muted-dark { background: #3a3a3a; }
+.tile-acid { background: linear-gradient(135deg, #3a3a3a, #7a8f2a); }
+
+/* Boutique : crème, terracotta */
+.mock-shop { background: #faf6ef; }
+.mock-shop .brown { background: #1c1a17; }
+.mock-shop .muted { background: #d9cbb2; }
+.mock-shop .dark-btn { background: #1c1a17; }
+.tile-sand { background: linear-gradient(135deg, #e8dcc6, #cbb28a); }
+.tile-terra { background: linear-gradient(135deg, #c96f4a, #ecd9cf); }
+
+/* Restaurant : vert profond, doré */
+.mock-resto { background: #23302a; }
+.mock-resto .cream { background: #fbf7ee; }
+.mock-resto .gold { background: #e8b48a; }
+.mock-resto .terra { background: #b4552d; }
+.tile-green { background: linear-gradient(135deg, #35473d, #6b8f71); }
+.tile-terra2 { background: linear-gradient(135deg, #8a4f2d, #c98a5e); }
 
 /* ---------- Services ---------- */
 
@@ -605,5 +685,11 @@ ul {
 
   .about {
     grid-template-columns: 1fr;
+  }
+
+  .carousel-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
   }
 }
