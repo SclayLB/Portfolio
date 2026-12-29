@@ -8,112 +8,51 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/templates-base.css">
   <style>
-    :root {
-      --navy: #0f2447;
-      --blue: #2563eb;
-      --light: #f4f7fc;
-      --text: #1c2b45;
-      --muted: #5b6b85;
-      --border: #dfe7f2;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: "Inter", "Segoe UI", sans-serif; color: var(--text); background: #fff; line-height: 1.6; }
-    a { color: inherit; text-decoration: none; }
-    ul { list-style: none; }
-    .container { width: min(1080px, 92%); margin-inline: auto; }
-
-    /* Bandeau d'aperçu (hors maquette) */
-    .preview-banner {
-      position: fixed;
-      bottom: 1.2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 200;
-      background: var(--navy);
-      color: #fff;
-      padding: 0.6rem 1.3rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      box-shadow: 0 8px 24px rgba(15, 36, 71, 0.35);
-      white-space: nowrap;
-    }
-    .preview-banner:hover { background: var(--blue); }
-
-    /* Nav */
-    header { position: sticky; top: 0; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 100; }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
-    .logo { font-weight: 700; font-size: 1.35rem; color: var(--navy); }
-    .logo span { color: var(--blue); }
-    nav ul { display: flex; gap: 1.8rem; }
-    nav a { font-size: 0.95rem; color: var(--muted); font-weight: 500; }
-    nav a:hover { color: var(--blue); }
-    .btn { display: inline-block; padding: 0.7rem 1.5rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-primary:hover { background: var(--navy); }
-    .btn-outline { border: 1px solid var(--border); color: var(--navy); }
-
-    /* Hero */
-    .hero { background: var(--light); padding: 5rem 0; }
-    .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
-    .hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.15; color: var(--navy); letter-spacing: -0.02em; }
-    .hero h1 span { color: var(--blue); }
-    .hero p { color: var(--muted); margin: 1.2rem 0 2rem; max-width: 46ch; }
-    .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
-    .hero-visual {
-      background: var(--navy);
-      border-radius: 16px;
-      padding: 2rem;
-      color: #fff;
-      box-shadow: 0 24px 48px rgba(15, 36, 71, 0.25);
-    }
-    .hero-visual .chart { display: flex; align-items: flex-end; gap: 0.7rem; height: 120px; margin-top: 1.5rem; }
-    .hero-visual .chart i { flex: 1; background: linear-gradient(180deg, #4f8cff, var(--blue)); border-radius: 6px 6px 0 0; }
-    .hero-visual small { color: #9db4d6; }
-
-    /* Logos */
-    .logos { padding: 2rem 0; border-bottom: 1px solid var(--border); }
-    .logos .container { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
-
-    /* Sections */
-    section { padding: 4.5rem 0; }
-    .section-head { text-align: center; margin-bottom: 3rem; }
-    .section-head span { color: var(--blue); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; }
-    .section-head h2 { color: var(--navy); font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin-top: 0.4rem; }
-
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
-    .card { border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; transition: box-shadow 0.2s, transform 0.2s; }
-    .card:hover { box-shadow: 0 16px 32px rgba(15, 36, 71, 0.08); transform: translateY(-4px); }
-    .card .icon { font-size: 1.6rem; margin-bottom: 1rem; }
-    .card h3 { color: var(--navy); font-size: 1.1rem; margin-bottom: 0.5rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; }
-
-    /* Stats */
-    .stats { background: var(--navy); color: #fff; }
-    .stats .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 2rem; text-align: center; }
-    .stats strong { display: block; font-size: 2.4rem; color: #7ea6ff; }
-    .stats span { color: #b9c8e0; font-size: 0.95rem; }
-
-    /* Témoignage */
-    .quote { max-width: 720px; margin-inline: auto; text-align: center; }
-    .quote blockquote { font-size: 1.3rem; color: var(--navy); font-weight: 500; line-height: 1.5; }
-    .quote footer { margin-top: 1.5rem; color: var(--muted); font-size: 0.95rem; }
-    .quote footer strong { color: var(--text); }
-
-    /* CTA */
-    .cta { background: var(--light); text-align: center; border-radius: 20px; padding: 3.5rem 2rem; margin-bottom: 4.5rem; }
-    .cta h2 { color: var(--navy); margin-bottom: 0.8rem; }
-    .cta p { color: var(--muted); margin-bottom: 1.8rem; }
-
-    footer.footer { background: var(--navy); color: #b9c8e0; padding: 2.5rem 0; }
-    footer.footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; }
-
-    @media (max-width: 800px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      nav ul { display: none; }
-    }
+    body{background:#fff;color:#1c2b45}
+    .btn{border-radius:8px}
+    .preview-banner{background:#0f2447;color:#fff;box-shadow:0 8px 24px rgba(15,36,71,.35)}
+    .preview-banner:hover{background:#2563eb}
+    header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #dfe7f2;z-index:100}
+    .nav{height:70px}
+    .logo{font-weight:700;font-size:1.35rem;color:#0f2447}.logo span{color:#2563eb}
+    nav a{color:#5b6b85;font-weight:500}nav a:hover{color:#2563eb}
+    .btn-primary{background:#2563eb;color:#fff}.btn-primary:hover{background:#0f2447}
+    .btn-outline{border:1px solid #dfe7f2;color:#0f2447}
+    .hero{background:#f4f7fc;padding:5rem 0}
+    .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+    .hero h1{font-size:clamp(2rem,4.5vw,3rem);line-height:1.15;color:#0f2447;letter-spacing:-.02em}
+    .hero h1 span{color:#2563eb}
+    .hero p{color:#5b6b85;margin:1.2rem 0 2rem;max-width:46ch}
+    .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+    .hero-visual{background:#0f2447;border-radius:16px;padding:2rem;color:#fff;box-shadow:0 24px 48px rgba(15,36,71,.25)}
+    .hero-visual .chart{display:flex;align-items:flex-end;gap:.7rem;height:120px;margin-top:1.5rem}
+    .chart i{flex:1;background:linear-gradient(180deg,#4f8cff,#2563eb);border-radius:6px 6px 0 0}
+    .hero-visual small{color:#9db4d6}
+    .logos{padding:2rem 0;border-bottom:1px solid #dfe7f2}
+    .logos .container{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;color:#5b6b85;font-weight:600;font-size:.95rem}
+    .section-head span{color:#2563eb;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em}
+    .section-head h2{color:#0f2447;margin-top:.4rem}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+    .card{border:1px solid #dfe7f2;border-radius:12px;padding:1.8rem;transition:box-shadow .2s,transform .2s}
+    .card:hover{box-shadow:0 16px 32px rgba(15,36,71,.08);transform:translateY(-4px)}
+    .card .icon{font-size:1.6rem;margin-bottom:1rem}
+    .card h3{color:#0f2447;font-size:1.1rem;margin-bottom:.5rem}
+    .card p{color:#5b6b85;font-size:.92rem}
+    .stats{background:#0f2447;color:#fff}
+    .stats .container{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem;text-align:center}
+    .stats strong{display:block;font-size:2.4rem;color:#7ea6ff}
+    .stats span{color:#b9c8e0;font-size:.95rem}
+    .quote{max-width:720px;margin-inline:auto;text-align:center}
+    .quote blockquote{font-size:1.3rem;color:#0f2447;font-weight:500;line-height:1.5}
+    .quote footer{margin-top:1.5rem;color:#5b6b85;font-size:.95rem}
+    .quote footer strong{color:#1c2b45}
+    .cta{background:#f4f7fc;text-align:center;border-radius:20px;padding:3.5rem 2rem;margin-bottom:4.5rem}
+    .cta h2{color:#0f2447;margin-bottom:.8rem}
+    .cta p{color:#5b6b85;margin-bottom:1.8rem}
+    footer.footer{background:#0f2447;color:#b9c8e0}
+    @media(max-width:800px){.hero-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -121,14 +60,7 @@
   <header>
     <div class="container nav">
       <a href="#" class="logo">Nova<span>fin</span></a>
-      <nav>
-        <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#chiffres">Chiffres clés</a></li>
-          <li><a href="#temoignage">Témoignages</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+      <nav><ul><li><a href="#services">Services</a></li><li><a href="#chiffres">Chiffres clés</a></li><li><a href="#temoignage">Témoignages</a></li><li><a href="#contact">Contact</a></li></ul></nav>
       <a href="#contact" class="btn btn-primary">Prendre rendez-vous</a>
     </div>
   </header>
@@ -145,48 +77,23 @@
           </div>
         </div>
         <div class="hero-visual">
-          <strong>Performance 2025</strong><br>
-          <small>+32 % de croissance moyenne de nos clients</small>
-          <div class="chart" aria-hidden="true">
-            <i style="height: 35%"></i>
-            <i style="height: 50%"></i>
-            <i style="height: 45%"></i>
-            <i style="height: 65%"></i>
-            <i style="height: 80%"></i>
-            <i style="height: 95%"></i>
-          </div>
+          <strong>Performance 2025</strong><br><small>+32 % de croissance moyenne de nos clients</small>
+          <div class="chart" aria-hidden="true"><i style="height:35%"></i><i style="height:50%"></i><i style="height:45%"></i><i style="height:65%"></i><i style="height:80%"></i><i style="height:95%"></i></div>
         </div>
       </div>
     </section>
 
     <div class="logos">
-      <div class="container">
-        <span>TheyDo</span><span>Brickfield</span><span>Namour & Cie</span><span>Octave</span><span>Vérane</span>
-      </div>
+      <div class="container"><span>TheyDo</span><span>Brickfield</span><span>Namour & Cie</span><span>Octave</span><span>Vérane</span></div>
     </div>
 
     <section id="services">
       <div class="container">
-        <div class="section-head">
-          <span>Nos expertises</span>
-          <h2>Comment nous pouvons vous aider</h2>
-        </div>
+        <div class="section-head"><span>Nos expertises</span><h2>Comment nous pouvons vous aider</h2></div>
         <div class="cards">
-          <div class="card">
-            <div class="icon">📊</div>
-            <h3>Stratégie & croissance</h3>
-            <p>Diagnostic complet de votre activité et feuille de route pour accélérer votre développement.</p>
-          </div>
-          <div class="card">
-            <div class="icon">💰</div>
-            <h3>Pilotage financier</h3>
-            <p>Tableaux de bord, prévisionnels et analyse de rentabilité pour décider en toute confiance.</p>
-          </div>
-          <div class="card">
-            <div class="icon">🤝</div>
-            <h3>Accompagnement</h3>
-            <p>Un interlocuteur dédié tout au long du projet, du cadrage à la mise en œuvre.</p>
-          </div>
+          <div class="card"><div class="icon">📊</div><h3>Stratégie & croissance</h3><p>Diagnostic complet de votre activité et feuille de route pour accélérer votre développement.</p></div>
+          <div class="card"><div class="icon">💰</div><h3>Pilotage financier</h3><p>Tableaux de bord, prévisionnels et analyse de rentabilité pour décider en toute confiance.</p></div>
+          <div class="card"><div class="icon">🤝</div><h3>Accompagnement</h3><p>Un interlocuteur dédié tout au long du projet, du cadrage à la mise en œuvre.</p></div>
         </div>
       </div>
     </section>
@@ -207,7 +114,7 @@
       </div>
     </section>
 
-    <section id="contact" style="padding-top: 0;">
+    <section id="contact" style="padding-top:0;">
       <div class="container">
         <div class="cta">
           <h2>Parlons de votre projet</h2>
@@ -219,10 +126,7 @@
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <span>© 2025 Novafin — Conseil & Stratégie</span>
-      <span>12 rue de la Paix, Paris · 01 84 80 00 00</span>
-    </div>
+    <div class="container"><span>© 2025 Novafin — Conseil & Stratégie</span><span>12 rue de la Paix, Paris · 01 84 80 00 00</span></div>
   </footer>
 
   <a href="../index.html#templates" class="preview-banner">← Retour au portfolio · Template Corporate</a>

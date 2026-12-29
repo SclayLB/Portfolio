@@ -1,78 +1,57 @@
 // Sclay Studio — Portfolio : interactions globales
-
 document.addEventListener("DOMContentLoaded", () => {
   // Menu mobile
   const toggle = document.querySelector(".nav-toggle");
   const links = document.querySelector(".nav-links");
-
   if (toggle && links) {
     toggle.addEventListener("click", () => {
-      const isOpen = links.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(isOpen));
+      const open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
     });
-
-    links.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => links.classList.remove("open"));
-    });
+    links.querySelectorAll("a").forEach((l) =>
+      l.addEventListener("click", () => links.classList.remove("open"))
+    );
   }
 
   // Apparition des éléments au scroll
-  const revealItems = document.querySelectorAll(".reveal");
-
+  const items = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    revealItems.forEach((item) => observer.observe(item));
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach((i) => obs.observe(i));
   } else {
-    revealItems.forEach((item) => item.classList.add("visible"));
+    items.forEach((i) => i.classList.add("visible"));
   }
 
   // Carrousels : navigation par flèches (gauche / droite)
   document.querySelectorAll("[data-carousel]").forEach((carousel) => {
     const track = carousel.querySelector(".carousel-track");
-    const prevBtn = carousel.querySelector("[data-prev]");
-    const nextBtn = carousel.querySelector("[data-next]");
-
-    if (!track || !prevBtn || !nextBtn) return;
-
-    const scrollStep = () => {
+    const prev = carousel.querySelector("[data-prev]");
+    const next = carousel.querySelector("[data-next]");
+    if (!track || !prev || !next) return;
+    const step = () => {
       const card = track.querySelector(".template-card");
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
       return card ? card.getBoundingClientRect().width + gap : 360;
     };
-
-    const updateButtons = () => {
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      prevBtn.disabled = track.scrollLeft <= 4;
-      nextBtn.disabled = track.scrollLeft >= maxScroll - 4;
+    const update = () => {
+      prev.disabled = track.scrollLeft <= 4;
+      next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
     };
-
-    prevBtn.addEventListener("click", () => {
-      track.scrollBy({ left: -scrollStep(), behavior: "smooth" });
-    });
-
-    nextBtn.addEventListener("click", () => {
-      track.scrollBy({ left: scrollStep(), behavior: "smooth" });
-    });
-
-    track.addEventListener("scroll", updateButtons);
-    window.addEventListener("resize", updateButtons);
-    updateButtons();
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+    track.addEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    update();
   });
 
   // Année dynamique dans le footer
-  const yearEl = document.querySelector("[data-year]");
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
+  const year = document.querySelector("[data-year]");
+  if (year) year.textContent = new Date().getFullYear();
 });
