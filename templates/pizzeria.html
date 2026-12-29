@@ -38,9 +38,9 @@
     .menu-item .name span{color:#7a6a5f;font-size:.88rem}
     .menu-item .price{font-weight:600;color:#b03a2e;white-space:nowrap}
     .menu-note{text-align:center;color:#7a6a5f;font-size:.85rem;margin-top:2rem}
-    .menu-wrap{position:relative}
-    .menu-blur{filter:blur(2px)}
-    .menu-todo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:"Playfair Display",Georgia,serif;font-size:clamp(2rem,6vw,3.2rem);color:#b03a2e;background:rgba(253,246,236,.88);padding:.4rem 2rem;border:2px dashed #b03a2e;border-radius:16px;white-space:nowrap}
+    .preview-wrap{position:relative}
+    .preview-blur{filter:blur(2px)}
+    .preview-todo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:"Playfair Display",Georgia,serif;font-size:clamp(2rem,6vw,3.2rem);color:#b03a2e;background:rgba(253,246,236,.88);padding:.4rem 2rem;border:2px dashed #b03a2e;border-radius:16px;white-space:nowrap}
     .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
     .about-grid h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:1rem}
     .about-grid p{color:#7a6a5f;margin-bottom:1rem}
@@ -87,8 +87,8 @@
     <section id="carte">
       <div class="container">
         <div class="section-head"><span class="kicker">La carte</span><h2 class="serif">Nos spécialités</h2></div>
-        <div class="menu-wrap">
-          <div class="menu-grid menu-blur">
+        <div class="preview-wrap">
+          <div class="menu-grid preview-blur">
           <div class="menu-category">
             <h3 class="serif">Pizzas</h3>
             <div class="menu-item"><div class="name"><strong>Regina Base Blanche</strong><span>La grande classique Niulinca</span></div></div>
@@ -105,7 +105,7 @@
             <div class="menu-item"><div class="name"><strong>Tiramisu-Banoffee · Panna Cotta · Creamy Cookie</strong><span>Desserts maison</span></div></div>
           </div>
           </div>
-          <div class="menu-todo">À compléter</div>
+          <div class="preview-todo">À compléter</div>
         </div>
         <p class="menu-note">Pizzas autour de 10–15 € (PagesJaunes) · Salade César et fruits de mer frais aussi à la carte · Carte complète sur place.</p>
       </div>
@@ -125,7 +125,10 @@
     <section id="galerie" style="padding-top:0;">
       <div class="container">
         <div class="section-head"><span class="kicker">Galerie</span><h2 class="serif">L'esprit Niulinca</h2></div>
-        <div class="gallery" aria-hidden="true"><div class="g1"></div><div class="g2"></div><div class="g3"></div><div class="g4"></div></div>
+        <div class="preview-wrap">
+          <div class="gallery preview-blur" aria-hidden="true"><div class="g1"></div><div class="g2"></div><div class="g3"></div><div class="g4"></div></div>
+          <div class="preview-todo">À compléter</div>
+        </div>
       </div>
     </section>
 
