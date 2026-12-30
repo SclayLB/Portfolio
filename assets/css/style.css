@@ -136,3 +136,5 @@ ul{list-style:none}
   .about{grid-template-columns:1fr}
   .carousel-btn{width:36px;height:36px;font-size:1rem}
 }
+
+.section-soft{background:var(--bg-soft)}

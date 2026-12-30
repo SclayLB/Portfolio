@@ -16,10 +16,14 @@ Site portfolio de designs de sites (templates) pour présentation client.
 - `templates/services-domicile.html` — template services à domicile
 - `assets/css/style.css` — styles du portfolio
 - `assets/css/templates-base.css` — base CSS partagée par les 8 templates et styles communs factorisés
-- `assets/js/main.js` — interactions (menu mobile, carrousel à flèches, animations au scroll, modale et formulaire)
+- `assets/css/templates/` — styles spécifiques de chaque template
+- `assets/css/fonts.css` — déclaration des polices auto-hébergées
+- `assets/fonts/` — fichiers WOFF2 des polices
+- `assets/js/main.js` — interactions (menu mobile, carrousel, animations, modale et formulaire avec protection anti-abus)
+- `assets/js/shop.js` — interactions du template boutique
 - `sitemap.xml` — sitemap SEO
 - `robots.txt` — directives pour les robots
 
-Chaque page de template charge la base partagée puis complète avec ses styles spécifiques.
+Chaque page de template charge la base partagée, les polices locales puis complète avec ses styles spécifiques.
 
 Pour voir le site en local : ouvrir `index.html` dans un navigateur.

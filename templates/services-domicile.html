@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oo3cm4fwNUMpLg2E0pOf0lRJHbv3H13UrAgdP62+4WQ='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Template Services à domicile — [Nom du service]</title>
   <meta name="description" content="Template de site pour services à domicile : [Nom], [Ville]. Contenu à personnaliser.">
   <meta name="robots" content="index,follow">
@@ -11,44 +13,9 @@
   <meta property="og:description" content="Template de site pour services à domicile : [Nom], [Ville]. Contenu à personnaliser.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sclaylb.github.io/Portfolio/templates/services-domicile.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="../assets/css/templates-base.css">
-  <style>
-    body{background:#fdf8f5;color:#3d2e2e}
-    .serif{font-family:"Fraunces",Georgia,serif}
-    .preview-banner{background:#3d2e2e;color:#fdf8f5}
-    .logo span{color:#e8a0bf}
-    .hero{min-height:88vh;display:flex;align-items:center;text-align:center;color:#fff;padding:6.5rem 0 4rem;background:linear-gradient(160deg,#5a3d4a,#3d2e2e)}
-    .hero .kicker{letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;color:#e8a0bf}
-    .hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.1;margin:1rem 0 1.2rem}
-    .hero h1 em{font-style:italic;color:#e8a0bf}
-    .hero p{color:rgba(255,255,255,.8);max-width:52ch;margin:0 auto 2.2rem}
-    .btn-rose{background:#e8a0bf;color:#3d2e2e}.btn-rose:hover{background:#d98aa8}
-    .btn-light{background:#fff;color:#3d2e2e}.btn-light:hover{background:#f0e0e8}
-    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-    .service-card{background:#fff;border-radius:18px;padding:2rem;text-align:center;border:1px solid #f0e0e8}
-    .service-icon{font-size:2.5rem;margin-bottom:1rem}
-    .service-card h3{font-size:1.2rem;margin-bottom:.5rem}
-    .service-card p{color:#8a7a7a;font-size:.92rem}
-    .preview-todo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:"Fraunces",Georgia,serif;font-size:clamp(1.8rem,5vw,2.8rem);color:#e8a0bf;background:rgba(253,248,245,.92);padding:.4rem 2rem;border:2px dashed #e8a0bf;border-radius:16px;white-space:nowrap}
-    .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center}
-    .how-step .step-num{width:60px;height:60px;border-radius:50%;background:#e8a0bf;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;margin:0 auto 1rem}
-    .how-step h3{margin-bottom:.5rem}
-    .how-step p{color:#8a7a7a;font-size:.92rem}
-    .about-grid h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:1rem}
-    .about-grid p{color:#8a7a7a;margin-bottom:1rem}
-    .about-visuel{background:#3d2e2e;color:#fff;border-radius:18px;padding:2.5rem;text-align:center}
-    .about-visuel .quote{font-family:"Fraunces",Georgia,serif;font-size:1.3rem;line-height:1.5}
-    .about-visuel .author{margin-top:1rem;color:#e8a0bf;font-size:.9rem}
-    .cta{background:#3d2e2e;color:#fff;border-radius:22px;text-align:center;padding:4rem 2rem}
-    .cta h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:.8rem}
-    .cta p{color:rgba(255,255,255,.7);margin-bottom:1.8rem}
-    .cta .btn{background:#e8a0bf;color:#3d2e2e}.cta .btn:hover{background:#d98aa8}
-    footer.footer{border-top:1px solid #f0e0e8;color:#8a7a7a}
-    @media(max-width:800px){.services-grid,.how-grid,.about-split .about-grid{grid-template-columns:1fr}}
-  </style>
+  <link rel="stylesheet" href="../assets/css/templates/services-domicile.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -88,7 +55,7 @@
 
     <section id="services">
       <div class="container">
-        <div class="section-head"><span class="kicker" style="color:#e8a0bf">Nos services</span><h2 class="serif">À votre domicile</h2></div>
+        <div class="section-head"><span class="kicker">Nos services</span><h2 class="serif">À votre domicile</h2></div>
         <div class="preview-wrap">
           <div class="services-grid preview-blur">
             <div class="service-card"><div class="service-icon">💇</div><h3>[Service 1 — à compléter]</h3><p>[Description — à compléter]</p></div>
@@ -103,9 +70,9 @@
       </div>
     </section>
 
-    <section id="comment" style="padding-top:0;">
+    <section id="comment" class="no-padding-top">
       <div class="container">
-        <div class="section-head"><span class="kicker" style="color:#e8a0bf">Simple et rapide</span><h2 class="serif">Comment ça marche</h2></div>
+        <div class="section-head"><span class="kicker">Simple et rapide</span><h2 class="serif">Comment ça marche</h2></div>
         <div class="how-grid">
           <div class="how-step"><div class="step-num">1</div><h3>[Étape 1 — à compléter]</h3><p>[Description — à compléter]</p></div>
           <div class="how-step"><div class="step-num">2</div><h3>[Étape 2 — à compléter]</h3><p>[Description — à compléter]</p></div>
@@ -114,7 +81,7 @@
       </div>
     </section>
 
-    <section id="about" style="padding-top:0;">
+    <section id="about" class="no-padding-top">
       <div class="container about-grid">
         <div>
           <h2 class="serif">[Titre — à compléter]</h2>
@@ -128,7 +95,7 @@
       </div>
     </section>
 
-    <section id="contact" style="padding-top:0;">
+    <section id="contact" class="no-padding-top">
       <div class="container"><div class="cta">
         <h2 class="serif">Prenez rendez-vous</h2>
         <p>[Zone d'intervention]<br>Horaires : [à compléter]</p>

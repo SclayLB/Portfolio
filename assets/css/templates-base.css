@@ -27,3 +27,6 @@ footer.footer .container{display:flex;justify-content:space-between;flex-wrap:wr
 .actions-centered .hero-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
 
 @media(max-width:800px){nav ul{display:none}}
+
+.no-padding-top{padding-top:0}
+.display-contents{display:contents}
