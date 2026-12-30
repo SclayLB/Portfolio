@@ -78,7 +78,7 @@ ul{list-style:none}
 .m-line{display:block;height:9px;border-radius:5px}.m-line.tall{height:14px}
 .m-btn{display:block;height:16px;width:60px;border-radius:999px}
 .m-tiles{display:flex;gap:8px;flex:1;min-height:36px}.m-tile{flex:1;border-radius:8px}
-.w-90{width:90%}.w-70{width:70%}.w-60{width:60%}.w-50{width:50%}.w-40{width:40%}.w-30{width:30%}
+.w-90{width:90%}.w-70{width:70%}.w-60{width:60%}.w-50{width:50%}.w-40{width:40%}
 .mock-corporate{background:#f4f7fc}.mock-corporate .dark{background:#0f2447}.mock-corporate .muted{background:#b9c8e0}.mock-corporate .blue{background:#2563eb}
 .tile-blue{background:linear-gradient(135deg,#2563eb,#7ea6ff)}
 .mock-studio{background:#141414}.mock-studio .acid{background:#d4ff3f}.mock-studio .muted-dark{background:#3a3a3a}

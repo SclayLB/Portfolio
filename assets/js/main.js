@@ -40,31 +40,38 @@ document.addEventListener("DOMContentLoaded", () => {
       prev.disabled = track.scrollLeft <= 4;
       next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
     };
-    prev.onclick = () => track.scrollBy({ left: -step(), behavior: "smooth" });
-    next.onclick = () => track.scrollBy({ left: step(), behavior: "smooth" });
-    track.onscroll = update;
-    window.onresize = update;
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+    track.addEventListener("scroll", update);
+    window.addEventListener("resize", update);
     update();
   });
 
   // Modale contact : ouverture / fermeture
   const modal = document.querySelector("#contact-modal");
   if (modal) {
-    document.querySelectorAll("[data-open-contact]").forEach((b) =>
-      b.onclick = () => (modal.hidden = false)
+    document.querySelectorAll("[data-open-contact]").forEach((button) =>
+      button.addEventListener("click", () => (modal.hidden = false))
     );
-    modal.querySelectorAll("[data-close]").forEach((b) =>
-      b.onclick = () => (modal.hidden = true)
+    modal.querySelectorAll("[data-close]").forEach((button) =>
+      button.addEventListener("click", () => (modal.hidden = true))
     );
-    document.onkeydown = (e) => e.key === "Escape" && (modal.hidden = true);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.hidden) modal.hidden = true;
+    });
   }
 
   // Formulaire contact : envoi via l'API Web3Forms (timeout 15 s anti-blocage)
   const form = document.querySelector("#contact-form");
   if (form) {
+    const status = form.querySelector(".form-status");
+    const submit = form.querySelector("button[type='submit']");
+    let sending = false;
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const status = form.querySelector(".form-status");
+      if (sending) return;
+      sending = true;
+      if (submit) submit.disabled = true;
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 15000);
       status.textContent = "Envoi en cours…";
@@ -87,6 +94,8 @@ document.addEventListener("DOMContentLoaded", () => {
         status.textContent = "Erreur réseau, réessayez plus tard.";
       } finally {
         clearTimeout(timer);
+        sending = false;
+        if (submit) submit.disabled = false;
       }
     });
   }

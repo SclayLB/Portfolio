@@ -1,4 +1,4 @@
-/* Base commune aux 4 templates : reset, mise en page et composants partagés.
+/* Base commune aux 8 templates : reset, composants partagés et styles factorisés.
    Chaque template surcharge ensuite les couleurs et ses composants spécifiques. */
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -16,4 +16,14 @@ nav a{font-size:.92rem}
 footer.footer{padding:2.5rem 0;font-size:.9rem}
 footer.footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 .preview-banner{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);z-index:200;padding:.6rem 1.3rem;border-radius:999px;font-size:.85rem;white-space:nowrap}
+.layout-overlay header{position:absolute;inset:0 0 auto 0;z-index:100}
+.layout-overlay .nav{height:84px;color:#fff}
+.layout-overlay .logo{font-size:1.5rem}
+.layout-overlay nav a{color:rgba(255,255,255,.85)}
+.layout-overlay nav a:hover{color:#fff}
+.preview-template .preview-wrap{position:relative}
+.preview-template .preview-blur{filter:blur(2px)}
+.about-split .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.actions-centered .hero-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+
 @media(max-width:800px){nav ul{display:none}}
