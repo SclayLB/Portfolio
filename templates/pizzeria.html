@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JQtYwy8zCkBfS1LZuCLDkdWgL5nYMPZ3JaQn6hvyKVo='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Template Pizzeria — [Nom de la pizzeria]</title>
   <meta name="description" content="Template de site pour pizzeria : [Nom], [Ville]. Contenu à personnaliser.">
   <meta name="robots" content="index,follow">
@@ -11,49 +13,9 @@
   <meta property="og:description" content="Template de site pour pizzeria : [Nom], [Ville]. Contenu à personnaliser.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sclaylb.github.io/Portfolio/templates/pizzeria.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="../assets/css/templates-base.css">
-  <style>
-    body{background:#fdf6ec;color:#2b2320}
-    .serif{font-family:"Playfair Display",Georgia,serif}
-    .preview-banner{background:#2b2320;color:#fdf6ec}
-    .logo span{color:#e8b48a}
-    .hero{min-height:92vh;display:flex;align-items:center;text-align:center;color:#fff;padding:6.5rem 0 4rem;background-color:#2b2320;background-image:linear-gradient(160deg,#4a3228,#2b2320)}
-    .hero .kicker{letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;color:#e8b48a}
-    .hero .rating{display:inline-block;margin-top:1rem;padding:.3rem 1rem;border:1px solid rgba(255,255,255,.4);border-radius:999px;font-size:.85rem;color:#f0d9a0}
-    .hero h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.08;margin:1rem 0 1.2rem}.hero h1 em{font-style:italic;color:#e8b48a}
-    .hero p{color:rgba(255,255,255,.8);max-width:52ch;margin:0 auto 2.2rem}
-    .btn-terra{background:#b03a2e;color:#fff}.btn-terra:hover{background:#8a2a20}
-    .btn-dark{background:#2b2320;color:#fdf6ec;border:1px solid #d9a441}.btn-dark:hover{background:#4a3228}
-    .badges{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;padding:1.2rem 0;border-bottom:1px solid #ead9c2;color:#7a6a5f;font-size:.9rem}
-    .badges span::before{content:"🍕";margin-right:.5rem}
-    .section-head .kicker{color:#b03a2e;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
-    .section-head h2{margin-top:.5rem;font-size:clamp(1.8rem,4vw,2.5rem)}
-    .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
-    .menu-category h3{font-size:1.4rem;padding-bottom:.6rem;border-bottom:2px solid #b03a2e;margin-bottom:1.2rem;width:fit-content}
-    .menu-item{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0}
-    .menu-item .name strong{display:block;font-weight:600}
-    .menu-item .name span{color:#7a6a5f;font-size:.88rem}
-    .menu-note{text-align:center;color:#7a6a5f;font-size:.85rem;margin-top:2rem}
-    .preview-todo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:"Playfair Display",Georgia,serif;font-size:clamp(2rem,6vw,3.2rem);color:#b03a2e;background:rgba(253,246,236,.88);padding:.4rem 2rem;border:2px dashed #b03a2e;border-radius:16px;white-space:nowrap}
-    .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
-    .about-grid h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:1rem}
-    .about-grid p{color:#7a6a5f;margin-bottom:1rem}
-    .about-visuel{background:#2b2320;color:#fdf6ec;border-radius:18px;padding:2.5rem;font-family:"Playfair Display",Georgia,serif;font-size:1.4rem;line-height:1.5;text-align:center}
-    .about-visuel span{color:#e8b48a;display:block;margin-top:1rem;font-family:"Inter",sans-serif;font-size:.9rem}
-    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
-    .gallery div{height:220px;border-radius:14px}
-    .g1{background:linear-gradient(135deg,#b03a2e,#e07a5f)}.g2{background:linear-gradient(135deg,#d9a441,#f0d9a0)}
-    .g3{background:linear-gradient(135deg,#4c6b52,#23302a)}.g4{background:linear-gradient(135deg,#2b2320,#7a6a5f)}
-    .reserve{background:#2b2320;color:#fdf6ec;border-radius:22px;text-align:center;padding:4rem 2rem;margin-bottom:4.5rem}
-    .reserve h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:.8rem}
-    .reserve p{color:rgba(253,246,236,.75);margin-bottom:1.8rem}
-    .reserve .btn{background:#fdf6ec;color:#2b2320}.reserve .btn:hover{background:#e8b48a}
-    footer.footer{border-top:1px solid #ead9c2;color:#7a6a5f}
-    @media(max-width:800px){.menu-grid,.about-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}}
-  </style>
+  <link rel="stylesheet" href="../assets/css/templates/pizzeria.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -85,7 +47,7 @@
         <h1 class="serif">Des pizzas faites avec passion, <em>au cœur de [Ville]</em></h1>
         <p>[Description de la pizzeria : pâte, produits, savoir-faire — à compléter].</p>
         <span class="rating">★ [Note] · [Nombre d'avis — à compléter]</span>
-        <div class="hero-actions" style="margin-top:1.5rem;">
+        <div class="hero-actions hero-actions-spaced">
           <a href="tel:[Téléphone]" class="btn btn-terra">Commander ou réserver : [Téléphone]</a>
           <a href="[Lien de commande en ligne]" class="btn btn-dark" target="_blank" rel="noopener noreferrer">Commander en ligne</a>
         </div>
@@ -121,7 +83,7 @@
       </div>
     </section>
 
-    <section id="pizzeria" style="padding-top:0;">
+    <section id="pizzeria" class="no-padding-top">
       <div class="container about-grid">
         <div>
           <h2 class="serif">[Titre — à compléter]</h2>
@@ -132,7 +94,7 @@
       </div>
     </section>
 
-    <section id="galerie" style="padding-top:0;">
+    <section id="galerie" class="no-padding-top">
       <div class="container">
         <div class="section-head"><span class="kicker">Galerie</span><h2 class="serif">[Titre de la galerie — à compléter]</h2></div>
         <div class="preview-wrap">
@@ -142,7 +104,7 @@
       </div>
     </section>
 
-    <section id="contact" style="padding-top:0;">
+    <section id="contact" class="no-padding-top">
       <div class="container"><div class="reserve">
         <h2 class="serif">Une pizza vous attend</h2>
         <p>[Adresse complète]<br>[Services : terrasse · à emporter · livraison — à compléter]<br>Horaires : [à compléter]</p>

@@ -1,5 +1,7 @@
 // Sclay Studio — Portfolio : interactions globales
 document.addEventListener("DOMContentLoaded", () => {
+  let formOpenedAt = Date.now();
+
   // Menu mobile
   const toggle = document.querySelector(".nav-toggle");
   const links = document.querySelector(".nav-links");
@@ -51,7 +53,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const modal = document.querySelector("#contact-modal");
   if (modal) {
     document.querySelectorAll("[data-open-contact]").forEach((button) =>
-      button.addEventListener("click", () => (modal.hidden = false))
+      button.addEventListener("click", () => {
+        modal.hidden = false;
+        formOpenedAt = Date.now();
+      })
     );
     modal.querySelectorAll("[data-close]").forEach((button) =>
       button.addEventListener("click", () => (modal.hidden = true))
@@ -66,10 +71,33 @@ document.addEventListener("DOMContentLoaded", () => {
   if (form) {
     const status = form.querySelector(".form-status");
     const submit = form.querySelector("button[type='submit']");
+    const minFillTime = 1500;
+    const cooldownDuration = 30000;
+    const cooldownKey = "sclay-contact-last-send";
     let sending = false;
+    const getLastSent = () => {
+      try {
+        return Number(sessionStorage.getItem(cooldownKey) || 0);
+      } catch {
+        return 0;
+      }
+    };
+    const setLastSent = () => {
+      try {
+        sessionStorage.setItem(cooldownKey, String(Date.now()));
+      } catch {}
+    };
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (sending) return;
+      if (Date.now() - getLastSent() < cooldownDuration) {
+        status.textContent = "Message déjà envoyé, patientez avant un nouvel envoi.";
+        return;
+      }
+      if (Date.now() - formOpenedAt < minFillTime) {
+        status.textContent = "Patientez quelques secondes avant d’envoyer.";
+        return;
+      }
       sending = true;
       if (submit) submit.disabled = true;
       const ctrl = new AbortController();
@@ -89,7 +117,10 @@ document.addEventListener("DOMContentLoaded", () => {
         status.textContent = ok
           ? "Message envoyé ! Je vous réponds rapidement."
           : json.message || "Erreur, réessayez plus tard.";
-        if (ok) form.reset();
+        if (ok) {
+          form.reset();
+          setLastSent();
+        }
       } catch {
         status.textContent = "Erreur réseau, réessayez plus tard.";
       } finally {

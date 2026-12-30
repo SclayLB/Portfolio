@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UhbMBsF0KtFOhcqN+h1yTViHAj+Nor6jMdDq2TnvM9I='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Sclay Studio — Portfolio de designs de sites</title>
   <meta name="description" content="Portfolio de Sclay Studio : templates de sites vitrines, portfolios créatifs, boutiques en ligne et sites restaurant. Des designs prêts à présenter à vos clients.">
   <meta name="robots" content="index,follow">
@@ -11,9 +13,7 @@
   <meta property="og:description" content="Portfolio de Sclay Studio : templates de sites vitrines, portfolios créatifs, boutiques en ligne et sites restaurant. Des designs prêts à présenter à vos clients.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sclaylb.github.io/Portfolio/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script type="application/ld+json">
   {
@@ -136,7 +136,7 @@
     </section>
 
     <!-- Services -->
-    <section class="section" id="services" style="background: var(--bg-soft);">
+    <section class="section section-soft" id="services">
       <div class="container">
         <div class="section-head reveal">
           <span class="kicker">Savoir-faire</span><h2>Ce que je peux faire pour vous</h2>
