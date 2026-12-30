@@ -19,16 +19,12 @@
     body{background:#faf8f5;color:#2d2a26}
     .serif{font-family:"DM Serif Display",Georgia,serif}
     .preview-banner{background:#2d2a26;color:#faf8f5}
-    header{position:absolute;inset:0 0 auto 0;z-index:100}
-    .nav{height:84px;color:#fff}
-    .logo{font-size:1.5rem}.logo span{color:#c9a86a}
-    nav a{color:rgba(255,255,255,.85)}nav a:hover{color:#fff}
+    .logo span{color:#c9a86a}
     .hero{min-height:88vh;display:flex;align-items:center;text-align:center;color:#fff;padding:6.5rem 0 4rem;background:linear-gradient(160deg,#4a3f35,#2d2a26)}
     .hero .kicker{letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;color:#c9a86a}
     .hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.1;margin:1rem 0 1.2rem}
     .hero h1 em{font-style:italic;color:#c9a86a}
     .hero p{color:rgba(255,255,255,.8);max-width:52ch;margin:0 auto 2.2rem}
-    .hero-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
     .btn-gold{background:#c9a86a;color:#2d2a26}.btn-gold:hover{background:#b8955a}
     .btn-outline{border:2px solid rgba(255,255,255,.4);color:#fff}.btn-outline:hover{border-color:#fff}
     .categories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
@@ -41,10 +37,7 @@
     .product-info{padding:1rem}
     .product-info h4{font-size:.95rem;margin-bottom:.3rem}
     .product-info .price{color:#c9a86a;font-weight:600}
-    .preview-wrap{position:relative}
-    .preview-blur{filter:blur(2px)}
     .preview-todo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:"DM Serif Display",Georgia,serif;font-size:clamp(1.8rem,5vw,2.8rem);color:#c9a86a;background:rgba(250,248,245,.92);padding:.4rem 2rem;border:2px dashed #c9a86a;border-radius:16px;white-space:nowrap}
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
     .about-grid h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:1rem}
     .about-grid p{color:#7a7268;margin-bottom:1rem}
     .about-visuel{background:#2d2a26;color:#fff;border-radius:18px;padding:2.5rem;text-align:center}
@@ -59,7 +52,7 @@
     .cta p{color:rgba(255,255,255,.7);margin-bottom:1.8rem}
     .cta .btn{background:#c9a86a;color:#2d2a26}.cta .btn:hover{background:#b8955a}
     footer.footer{border-top:1px solid #e8e0d8;color:#7a7268}
-    @media(max-width:800px){.categories-grid,.products-grid,.about-grid{grid-template-columns:repeat(2,1fr)}nav ul{display:none}}
+    @media(max-width:800px){.categories-grid,.products-grid,.about-split .about-grid{grid-template-columns:repeat(2,1fr)}}
   </style>
   <script type="application/ld+json">
   {
@@ -76,7 +69,7 @@
   }
   </script>
 </head>
-<body>
+<body class="layout-overlay preview-template about-split actions-centered">
 
   <header>
     <div class="container nav">

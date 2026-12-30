@@ -19,16 +19,12 @@
     body{background:#fdf6ec;color:#2b2320}
     .serif{font-family:"Playfair Display",Georgia,serif}
     .preview-banner{background:#2b2320;color:#fdf6ec}
-    header{position:absolute;inset:0 0 auto 0;z-index:100}
-    .nav{height:84px;color:#fff}
-    .logo{font-size:1.5rem}.logo span{color:#e8b48a}
-    nav a{color:rgba(255,255,255,.85)}nav a:hover{color:#fff}
+    .logo span{color:#e8b48a}
     .hero{min-height:92vh;display:flex;align-items:center;text-align:center;color:#fff;padding:6.5rem 0 4rem;background-color:#2b2320;background-image:linear-gradient(160deg,#4a3228,#2b2320)}
     .hero .kicker{letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;color:#e8b48a}
     .hero .rating{display:inline-block;margin-top:1rem;padding:.3rem 1rem;border:1px solid rgba(255,255,255,.4);border-radius:999px;font-size:.85rem;color:#f0d9a0}
     .hero h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.08;margin:1rem 0 1.2rem}.hero h1 em{font-style:italic;color:#e8b48a}
     .hero p{color:rgba(255,255,255,.8);max-width:52ch;margin:0 auto 2.2rem}
-    .hero-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
     .btn-terra{background:#b03a2e;color:#fff}.btn-terra:hover{background:#8a2a20}
     .btn-dark{background:#2b2320;color:#fdf6ec;border:1px solid #d9a441}.btn-dark:hover{background:#4a3228}
     .badges{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;padding:1.2rem 0;border-bottom:1px solid #ead9c2;color:#7a6a5f;font-size:.9rem}
@@ -40,10 +36,7 @@
     .menu-item{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0}
     .menu-item .name strong{display:block;font-weight:600}
     .menu-item .name span{color:#7a6a5f;font-size:.88rem}
-    .menu-item .price{font-weight:600;color:#b03a2e;white-space:nowrap}
     .menu-note{text-align:center;color:#7a6a5f;font-size:.85rem;margin-top:2rem}
-    .preview-wrap{position:relative}
-    .preview-blur{filter:blur(2px)}
     .preview-todo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:"Playfair Display",Georgia,serif;font-size:clamp(2rem,6vw,3.2rem);color:#b03a2e;background:rgba(253,246,236,.88);padding:.4rem 2rem;border:2px dashed #b03a2e;border-radius:16px;white-space:nowrap}
     .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
     .about-grid h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:1rem}
@@ -59,7 +52,7 @@
     .reserve p{color:rgba(253,246,236,.75);margin-bottom:1.8rem}
     .reserve .btn{background:#fdf6ec;color:#2b2320}.reserve .btn:hover{background:#e8b48a}
     footer.footer{border-top:1px solid #ead9c2;color:#7a6a5f}
-    @media(max-width:800px){.menu-grid,.about-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}nav ul{display:none}}
+    @media(max-width:800px){.menu-grid,.about-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}}
   </style>
   <script type="application/ld+json">
   {
@@ -76,7 +69,7 @@
   }
   </script>
 </head>
-<body>
+<body class="layout-overlay preview-template actions-centered">
 
   <header>
     <div class="container nav">
